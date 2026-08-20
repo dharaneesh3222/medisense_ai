@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Medical Assistant - Smart Healthcare Diagnosis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <div class="background-animations">
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-stethoscope"></i>
+            <span>AI Medical Assistant</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="auth-link" style="display:none;"><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="guest-link"><a href="login.html">Login</a></li>
+            <li class="guest-link"><a href="register.html" class="btn btn-primary" style="padding: 8px 16px; border-radius: 8px; font-size: 0.88rem; color: #fff !important; box-shadow: none;">Sign Up</a></li>
+            <li class="auth-link" style="display:none;"><a href="#" onclick="window.logoutUser()">Logout</a></li>
+            <li>
+                <button id="theme-toggle" class="icon-btn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Your Trusted <span>AI Medical Assistant</span></h1>
+                <p class="hero-subtitle">Experience a premium, medical-grade health screening platform. Verify symptoms, analyze lab reports, run safety screenings, and consult with local specialists in a modern single-page dashboard.</p>
+                <div class="hero-buttons">
+                    <a href="login.html" class="btn btn-primary"><i class="fa-solid fa-user-shield"></i> Enter Portal</a>
+                    <a href="#features" class="btn btn-secondary"><i class="fa-solid fa-circle-info"></i> Discover Features</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <img src="images/landing_hero.png" alt="AI Medical Assistant Health Dashboard Preview">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Core <span>Application Features</span></h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-laptop-medical"></i>
+                    <h3>Symptom Checker</h3>
+                    <p>Provide description of active symptoms to receive possible matches, recommendations, and diagnostic safety reviews.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-capsules"></i>
+                    <h3>Medicine Checker</h3>
+                    <p>Perform safety audits between double medications to verify drug compatibility, caution points, and healthy alternatives.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <h3>Lab Report Analyzer</h3>
+                    <p>Upload standard laboratory text files to extract indicator summaries, hemoglobin levels, glucose ratings, and charts.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-clipboard-user"></i>
+                    <h3>Secure Records</h3>
+                    <p>Maintain automated locally-synced folders of all symptoms checked, diagnostics saved, and report history indexes.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <h3>Doctor Consultation</h3>
+                    <p>Connect immediately with primary care specialists and book local appointments when symptoms require care.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-robot"></i>
+                    <h3>AI Chat Guidance</h3>
+                    <p>Enjoy 24/7 access to our clinical assistant helper chatbot to query health indicators, medication tips, and wellness suggestions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="statistics">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>50+</h3>
+                    <p>Diseases Supported</p>
+                </div>
+                <div class="stat-card">
+                    <h3>15K+</h3>
+                    <p>Screenings Completed</p>
+                </div>
+                <div class="stat-card">
+                    <h3>250+</h3>
+                    <p>Symptom Markers</p>
+                </div>
+                <div class="stat-card">
+                    <h3>99%</h3>
+                    <p>System Reliability</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="chat-widget" id="chat-widget">
+        <div class="chat-header" id="chat-header">
+            <span><i class="fa-solid fa-robot"></i> AI Chatbot</span>
+            <i class="fa-solid fa-chevron-up" id="chat-toggle"></i>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="message bot">Hello! I am your AI Medical Assistant assistant. How can I help you today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask a health question...">
+            <button id="chat-send"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <footer>
+        <p class="disclaimer">
+            <strong>Important Medical Disclaimer:</strong> This AI Medical Assistant is built to offer wellness information and educational resources. It does not replace professional medical evaluations, diagnoses, treatments, or emergency care. In the event of serious symptoms, contact emergency numbers immediately.
+        </p>
+        <p>&copy; 2026 AI Medical Assistant. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

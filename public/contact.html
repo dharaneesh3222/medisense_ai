@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - MediSense AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .contact-section {
+            margin-top: 100px;
+            padding: 60px 20px;
+            min-height: calc(100vh - 100px);
+            position: relative;
+            z-index: 10;
+        }
+        .contact-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .contact-title {
+            color: var(--primary);
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .contact-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+        .contact-form .input-group {
+            margin-bottom: 25px;
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .contact-form .form-control {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-card);
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.3s;
+        }
+        [data-theme="dark"] .contact-form .form-control {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .contact-form .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 168, 168, 0.2);
+        }
+        .contact-form textarea.form-control {
+            resize: none;
+            height: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animations">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <svg class="heartbeat-line" viewBox="0 0 100 20" preserveAspectRatio="none">
+            <polyline points="0,10 20,10 25,5 30,15 35,0 45,20 50,10 60,10 65,5 70,15 75,0 85,20 90,10 100,10" fill="none" stroke="rgba(0, 168, 168, 0.3)" stroke-width="0.5"/>
+        </svg>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-truck-medical"></i>
+            <span>MediSense AI</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="diagnosis.html">Diagnosis</a></li>
+            <li class="auth-link" style="display:none;"><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+            <li class="guest-link"><a href="login.html">Login</a></li>
+            <li class="auth-link" style="display:none;"><a href="#" onclick="window.logoutUser()">Logout</a></li>
+            <li>
+                <button id="theme-toggle" class="icon-btn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <section class="contact-section container">
+        <div class="contact-content">
+            <h1 class="contact-title">Contact Us</h1>
+            <p class="contact-subtitle">Have questions or want to explore enterprise partnerships? Reach out to our team.</p>
+            
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!'); this.reset();">
+                <div class="input-group">
+                    <label for="name">Full Name <span style="color:var(--danger)">*</span></label>
+                    <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address <span style="color:var(--danger)">*</span></label>
+                    <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="subject">Subject <span style="color:var(--danger)">*</span></label>
+                    <input type="text" id="subject" class="form-control" placeholder="How can we help you?" required>
+                </div>
+                <div class="input-group">
+                    <label for="message">Message <span style="color:var(--danger)">*</span></label>
+                    <textarea id="message" class="form-control" placeholder="Your message here..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; font-size:1.1rem; padding:15px;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p class="disclaimer">
+            <strong>Important Medical Disclaimer:</strong> This AI Medical Assistant provides informational predictions only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional.
+        </p>
+        <p>&copy; 2026 MediSense AI. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

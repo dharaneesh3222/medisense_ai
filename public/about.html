@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - MediSense AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .about-section {
+            margin-top: 100px;
+            padding: 60px 20px;
+            min-height: calc(100vh - 100px);
+            position: relative;
+            z-index: 10;
+        }
+        .about-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .about-title {
+            color: var(--primary);
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .team-card {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            border: 1px solid var(--border-card);
+        }
+        [data-theme="dark"] .team-card {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .team-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animations">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <svg class="heartbeat-line" viewBox="0 0 100 20" preserveAspectRatio="none">
+            <polyline points="0,10 20,10 25,5 30,15 35,0 45,20 50,10 60,10 65,5 70,15 75,0 85,20 90,10 100,10" fill="none" stroke="rgba(0, 168, 168, 0.3)" stroke-width="0.5"/>
+        </svg>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-truck-medical"></i>
+            <span>MediSense AI</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="diagnosis.html">Diagnosis</a></li>
+            <li class="auth-link" style="display:none;"><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="guest-link"><a href="login.html">Login</a></li>
+            <li class="auth-link" style="display:none;"><a href="#" onclick="window.logoutUser()">Logout</a></li>
+            <li>
+                <button id="theme-toggle" class="icon-btn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <section class="about-section container">
+        <div class="about-content">
+            <h1 class="about-title">About MediSense AI</h1>
+            <p class="about-text">
+                MediSense AI represents the next generation of digital healthcare. Our mission is to democratize access to preliminary medical insights by providing a fast, highly accurate, and intelligent symptom analysis engine powered by cutting-edge Generative AI.
+            </p>
+            <p class="about-text">
+                Whether you are experiencing mild discomfort or severe symptoms, MediSense AI acts as your first point of reference, offering detailed predictions, home remedies, and actionable dietary advice within seconds. We combine deep medical knowledge graphs with real-time natural language processing.
+            </p>
+            
+            <h2 style="text-align:center; color:var(--primary); margin-top:50px; margin-bottom:20px;">Our Core Values</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    <h3>Accuracy</h3>
+                    <p>Powered by advanced AI models validated against vast medical datasets.</p>
+                </div>
+                <div class="team-card">
+                    <i class="fa-solid fa-lock"></i>
+                    <h3>Privacy</h3>
+                    <p>Your health data is entirely stored locally on your device for absolute privacy.</p>
+                </div>
+                <div class="team-card">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Speed</h3>
+                    <p>Instantaneous symptom processing and report generation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="disclaimer">
+            <strong>Important Medical Disclaimer:</strong> This AI Medical Assistant provides informational predictions only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional.
+        </p>
+        <p>&copy; 2026 MediSense AI. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnosis Report - MediSense AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        .results-container {
+            margin-top: 100px;
+            padding: 40px 20px;
+            min-height: calc(100vh - 100px);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .emergency-alert {
+            display: none;
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid var(--danger);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--danger);
+            animation: pulse 2s infinite;
+        }
+
+        .emergency-alert h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border-card);
+            padding-bottom: 15px;
+        }
+
+        .prediction-item {
+            margin-bottom: 25px;
+        }
+
+        .prediction-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .disease-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            height: 15px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        [data-theme="dark"] .progress-container {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 1s ease-out;
+        }
+
+        .confidence {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .severity-Low { background: var(--success); }
+        .severity-Medium { background: var(--warning); }
+        .severity-High { background: var(--danger); }
+
+        .list-group {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .list-group li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .list-group li::before {
+            content: "\f058";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+        }
+
+        .diet-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .diet-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-card);
+        }
+        [data-theme="dark"] .diet-box {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .diet-box h4 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .diet-eat h4 { color: var(--success); }
+        .diet-avoid h4 { color: var(--danger); }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animations">
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-truck-medical"></i>
+            <span>MediSense AI</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="diagnosis.html">Diagnosis</a></li>
+            <li class="auth-link" style="display:none;"><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="guest-link"><a href="login.html">Login</a></li>
+            <li class="auth-link" style="display:none;"><a href="#" onclick="window.logoutUser()">Logout</a></li>
+            <li>
+                <button id="theme-toggle" class="icon-btn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <div class="results-container container">
+        
+        <div id="emergency-alert" class="emergency-alert">
+            <h3><i class="fa-solid fa-triangle-exclamation"></i> Emergency Alert!</h3>
+            <p>Based on your symptoms, please seek immediate medical attention or call an ambulance.</p>
+        </div>
+
+        <div class="report-grid" id="report-content">
+            <!-- Content will be injected here via JS -->
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" id="download-pdf"><i class="fa-solid fa-file-pdf"></i> Download PDF Report</button>
+            <a href="diagnosis.html" class="btn btn-secondary"><i class="fa-solid fa-rotate-left"></i> New Diagnosis</a>
+        </div>
+    </div>
+
+    <footer>
+        <p class="disclaimer">
+            <strong>Important Medical Disclaimer:</strong> This AI Medical Assistant provides informational predictions only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional.
+        </p>
+        <p>&copy; 2026 MediSense AI. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/results.js"></script>
+</body>
+</html>

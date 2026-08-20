@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Analysis - MediSense AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .diagnosis-container {
+            margin-top: 100px;
+            padding: 40px 20px;
+            min-height: calc(100vh - 100px);
+            position: relative;
+            z-index: 10;
+        }
+        .analysis-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .analysis-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .input-group {
+            margin-bottom: 30px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-card);
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            resize: none;
+            outline: none;
+            transition: all 0.3s;
+        }
+        [data-theme="dark"] textarea {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 168, 168, 0.2);
+        }
+        .voice-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        .voice-btn:hover {
+            background: var(--primary);
+        }
+        .voice-btn.recording {
+            background: var(--danger);
+            animation: pulse 1.5s infinite;
+        }
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        .submit-btn {
+            width: 100%;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+        #loading-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        [data-theme="dark"] #loading-screen {
+            background: rgba(0,0,0,0.8);
+        }
+        .loader {
+            border: 5px solid var(--border-card);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+        #error-msg {
+            color: var(--danger);
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animations">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <svg class="heartbeat-line" viewBox="0 0 100 20" preserveAspectRatio="none">
+            <polyline points="0,10 20,10 25,5 30,15 35,0 45,20 50,10 60,10 65,5 70,15 75,0 85,20 90,10 100,10" fill="none" stroke="rgba(0, 168, 168, 0.3)" stroke-width="0.5"/>
+        </svg>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-truck-medical"></i>
+            <span>MediSense AI</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="diagnosis.html" class="active">Diagnosis</a></li>
+            <li class="auth-link" style="display:none;"><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="guest-link"><a href="login.html">Login</a></li>
+            <li class="auth-link" style="display:none;"><a href="#" onclick="window.logoutUser()">Logout</a></li>
+            <li>
+                <button id="theme-toggle" class="icon-btn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <div class="diagnosis-container container">
+        <div class="analysis-card">
+            <h2 class="analysis-title">Symptom Analysis</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px;">Describe your symptoms or select them from the list below.</p>
+            
+            <form id="diagnosis-form">
+                <div class="patient-details-grid">
+                    <div class="input-group">
+                        <label for="patient-age">Patient Age <span style="color:var(--danger)">*</span></label>
+                        <input type="number" id="patient-age" class="form-control" placeholder="e.g. 35" required min="1" max="120">
+                    </div>
+                    <div class="input-group">
+                        <label for="patient-gender">Gender <span style="color:var(--danger)">*</span></label>
+                        <select id="patient-gender" class="form-control" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="patient-details-grid">
+                    <div class="input-group">
+                        <label for="symptom-duration">Symptom Duration <span style="color:var(--danger)">*</span></label>
+                        <select id="symptom-duration" class="form-control" required>
+                            <option value="">Select Duration</option>
+                            <option value="Less than 24 hours">Less than 24 hours</option>
+                            <option value="1-3 days">1-3 days</option>
+                            <option value="4-7 days">4-7 days</option>
+                            <option value="1-2 weeks">1-2 weeks</option>
+                            <option value="More than 2 weeks">More than 2 weeks</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="pain-level">Pain Level (1-10) <span style="color:var(--danger)">*</span>: <span id="pain-val" style="font-weight:bold; color:var(--primary);">5</span></label>
+                        <input type="range" id="pain-level" min="1" max="10" value="5" oninput="document.getElementById('pain-val').innerText = this.value" style="width: 100%; margin-top: 15px; accent-color: var(--primary);">
+                    </div>
+                </div>
+
+                <div class="patient-details-grid">
+                    <div class="input-group">
+                        <label for="medical-history">Pre-existing Conditions (Optional)</label>
+                        <input type="text" id="medical-history" class="form-control" placeholder="e.g. Diabetes, Asthma, None">
+                    </div>
+                    <div class="input-group">
+                        <label for="report-language">Report Language <span style="color:var(--danger)">*</span></label>
+                        <select id="report-language" class="form-control" required>
+                            <option value="English">English</option>
+                            <option value="Hindi">Hindi (हिंदी)</option>
+                            <option value="Tamil">Tamil (தமிழ்)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="patient-details-grid">
+                    <div class="input-group">
+                        <label for="current-medications">Current Medications (Optional)</label>
+                        <input type="text" id="current-medications" class="form-control" placeholder="e.g. Metformin, Lisinopril, None">
+                    </div>
+                    <div class="input-group">
+                        <label for="known-allergies">Known Allergies (Optional)</label>
+                        <input type="text" id="known-allergies" class="form-control" placeholder="e.g. Penicillin, Peanuts, None">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="symptom-text">Method 1: Describe Symptoms</label>
+                    <textarea id="symptom-text" placeholder="e.g., I have fever, headache, body pain and cough..."></textarea>
+                    <button type="button" id="voice-btn" class="voice-btn">
+                        <i class="fa-solid fa-microphone"></i> Start Voice Input
+                    </button>
+                </div>
+
+                <div class="input-group">
+                    <label>Method 2: Select Symptoms</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item"><input type="checkbox" value="fever"> Fever</label>
+                        <label class="checkbox-item"><input type="checkbox" value="headache"> Headache</label>
+                        <label class="checkbox-item"><input type="checkbox" value="cough"> Cough</label>
+                        <label class="checkbox-item"><input type="checkbox" value="cold"> Cold</label>
+                        <label class="checkbox-item"><input type="checkbox" value="vomiting"> Vomiting</label>
+                        <label class="checkbox-item"><input type="checkbox" value="fatigue"> Fatigue</label>
+                        <label class="checkbox-item"><input type="checkbox" value="chest pain"> Chest Pain</label>
+                        <label class="checkbox-item"><input type="checkbox" value="breathing difficulty"> Breathing Difficulty</label>
+                        <label class="checkbox-item"><input type="checkbox" value="sore throat"> Sore Throat</label>
+                        <label class="checkbox-item"><input type="checkbox" value="joint pain"> Joint Pain</label>
+                    </div>
+                </div>
+
+                <div id="error-msg">Please enter or select at least one symptom.</div>
+
+                <button type="submit" class="btn btn-primary submit-btn">Analyze Symptoms</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="loading-screen" style="display: none;">
+        <div class="loader"></div>
+        <h3 style="margin-top: 20px; color: var(--primary);">AI is analyzing your symptoms...</h3>
+    </div>
+
+    <footer>
+        <p class="disclaimer">
+            <strong>Important Medical Disclaimer:</strong> This AI Medical Assistant provides informational predictions only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional.
+        </p>
+        <p>&copy; 2026 MediSense AI. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/diagnosis.js"></script>
+</body>
+</html>

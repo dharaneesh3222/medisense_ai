@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Medical Assistant - Health Workspace</title>
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p id="loading-text" style="font-weight: 500; color: var(--text-color);">Analyzing medical data...</p>
+    </div>
+
+    <div class="app-container">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-laptop-medical"></i>
+                <span>AI Medical Assistant</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-view="home">
+                    <a href="#home">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-view="chat">
+                    <a href="#chat">
+                        <i class="fa-solid fa-comment-medical"></i>
+                        <span>AI Chat</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-view="symptoms">
+                    <a href="#symptoms">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <span>Symptom Checker</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-view="medicine">
+                    <a href="#medicine">
+                        <i class="fa-solid fa-pills"></i>
+                        <span>Medicine Checker</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-view="reports">
+                    <a href="#reports">
+                        <i class="fa-solid fa-file-waveform"></i>
+                        <span>Lab Report Analyzer</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-view="records">
+                    <a href="#records">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span>Medical Records</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-view="consultations">
+                    <a href="#consultations">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <span>Doctor Consultations</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-view="settings">
+                    <a href="#settings">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="window.logoutUser()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-wrapper">
+            <!-- Top Header -->
+            <header class="header">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Search symptoms, medicines, or reports...">
+                </div>
+                <div class="header-actions">
+                    <button class="notification-bell">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-avatar" id="header-avatar">U</div>
+                        <div class="user-info">
+                            <span class="user-name" id="header-username">Guest User</span>
+                            <span class="user-role">Patient account</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Page Views Container -->
+            <main class="content-area">
+                
+                <!-- VIEW 1: HOME DASHBOARD -->
+                <section id="view-home" class="page-view active">
+                    <!-- Hero Welcomer -->
+                    <div class="welcome-banner">
+                        <h1 id="welcome-greeting">Hello Guest 👋, how can I help you today?</h1>
+                        <p>Access medical-grade AI insights, check symptom severity, screen drug interactions, and store lab histories.</p>
+                        <div class="banner-search">
+                            <i class="fa-solid fa-stethoscope"></i>
+                            <input type="text" id="home-symptom-search" placeholder="Enter symptoms (e.g., headache, fever, cough)...">
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Grid -->
+                    <h2 class="card-title" style="margin-bottom: 16px;">Quick Workspaces</h2>
+                    <div class="grid-3" style="margin-bottom: 32px;">
+                        <div class="quick-action-card" data-action="symptoms">
+                            <div class="action-icon-wrapper"><i class="fa-solid fa-clipboard-question"></i></div>
+                            <div class="action-details">
+                                <h3>Symptom Checker</h3>
+                                <p>Multi-step intake questionnaire</p>
+                            </div>
+                        </div>
+                        <div class="quick-action-card" data-action="medicine">
+                            <div class="action-icon-wrapper" style="color: var(--warning); background-color: var(--warning-light);"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="action-details">
+                                <h3>Medicine Interaction</h3>
+                                <p>Verify safety & side effects</p>
+                            </div>
+                        </div>
+                        <div class="quick-action-card" data-action="reports">
+                            <div class="action-icon-wrapper" style="color: var(--success); background-color: var(--success-light);"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="action-details">
+                                <h3>Lab Report Analyzer</h3>
+                                <p>Extract & parse indicators</p>
+                            </div>
+                        </div>
+                        <div class="quick-action-card" data-action="records-upload">
+                            <div class="action-icon-wrapper" style="color: var(--danger); background-color: var(--danger-light);"><i class="fa-solid fa-file-arrow-up"></i></div>
+                            <div class="action-details">
+                                <h3>Upload Prescription</h3>
+                                <p>Store health files securely</p>
+                            </div>
+                        </div>
+                        <div class="quick-action-card" data-action="consultations">
+                            <div class="action-icon-wrapper" style="color: purple; background-color: #F8E8FF;"><i class="fa-solid fa-user-doctor"></i></div>
+                            <div class="action-details">
+                                <h3>Doctor Consultation</h3>
+                                <p>Book appointments online</p>
+                            </div>
+                        </div>
+                        <div class="quick-action-card" data-action="records">
+                            <div class="action-icon-wrapper" style="color: #00A8A8; background-color: #E0FFFF;"><i class="fa-solid fa-folder-open"></i></div>
+                            <div class="action-details">
+                                <h3>Health Records</h3>
+                                <p>Manage and preview reports</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity Section -->
+                    <div class="grid-3">
+                        <div class="card">
+                            <h3 class="card-title"><i class="fa-solid fa-comment-dots" style="color: var(--primary); margin-right: 8px;"></i> Recent Chats</h3>
+                            <div class="activity-list" id="home-recent-chats">
+                                <p class="activity-meta">No recent conversations.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title"><i class="fa-solid fa-file-waveform" style="color: var(--success); margin-right: 8px;"></i> Recent Reports</h3>
+                            <div class="activity-list" id="home-recent-reports">
+                                <p class="activity-meta">No analyzed reports yet.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title"><i class="fa-solid fa-bell" style="color: var(--warning); margin-right: 8px;"></i> Health Reminders</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-badge badge-reminder"><i class="fa-regular fa-clock"></i></div>
+                                    <div class="activity-info">
+                                        <span class="activity-title">Check Medication Intake</span>
+                                        <div class="activity-meta">Daily reminder, 9:00 PM</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-badge badge-reminder"><i class="fa-regular fa-calendar"></i></div>
+                                    <div class="activity-info">
+                                        <span class="activity-title">Water intake target check</span>
+                                        <div class="activity-meta">Hydration check, Every 2h</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: AI CHAT VIEW -->
+                <section id="view-chat" class="page-view">
+                    <div class="chat-container">
+                        <!-- History Sidebar -->
+                        <div class="chat-history-sidebar">
+                            <div class="chat-history-header">
+                                <h3 style="font-size: 0.95rem; font-weight: 600;">Chat History</h3>
+                                <button class="btn btn-light" id="new-chat-btn" style="padding: 6px 12px; font-size: 0.8rem;"><i class="fa-solid fa-plus"></i> New</button>
+                            </div>
+                            <div class="chat-history-list" id="chat-history-list">
+                                <!-- Chat rows loaded via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Chat Area -->
+                        <div class="chat-viewer">
+                            <div class="chat-viewer-header">
+                                <div>
+                                    <h3 class="chat-active-title" id="chat-active-title">AI Medical Assistant</h3>
+                                    <span class="chat-active-status">Active Patient Agent</span>
+                                </div>
+                                <button class="btn btn-outline" id="clear-chat-btn" style="padding: 6px 12px; font-size: 0.8rem;"><i class="fa-solid fa-trash-can"></i> Clear</button>
+                            </div>
+
+                            <div class="chat-viewer-messages" id="chat-messages-container">
+                                <!-- Bubbles injected via JS -->
+                                <div class="chat-bubble bot">
+                                    Hello! I am your AI Medical Assistant. I can answer questions about symptoms, wellness, general medicines, or diagnostic reports. What would you like to discuss today?
+                                </div>
+                            </div>
+
+                            <!-- Pre-prompt pills -->
+                            <div class="chat-pills-container">
+                                <button class="chat-pill" data-prompt="What are standard precautions for a fever?">🌡️ Check fever precautions</button>
+                                <button class="chat-pill" data-prompt="How do I read standard liver panel results?">📊 Explain liver panel</button>
+                                <button class="chat-pill" data-prompt="Can I take paracetamol and ibuprofen together?">💊 Mix Paracetamol & Ibuprofen?</button>
+                            </div>
+
+                            <!-- Input Row -->
+                            <div class="chat-viewer-input-area">
+                                <div class="chat-input-wrapper">
+                                    <input type="text" id="chat-text-input" placeholder="Type your health concern here...">
+                                    <div class="chat-input-actions">
+                                        <button title="Voice Input" id="chat-voice-btn"><i class="fa-solid fa-microphone"></i></button>
+                                        <button title="Attach File" id="chat-attach-btn"><i class="fa-solid fa-paperclip"></i></button>
+                                    </div>
+                                </div>
+                                <button class="chat-send-btn" id="chat-submit-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: SYMPTOM CHECKER -->
+                <section id="view-symptoms" class="page-view">
+                    <div class="symptom-checker-layout">
+                        <!-- Progress Stepper -->
+                        <div class="stepper">
+                            <div class="step active" data-step="1">1</div>
+                            <div class="step" data-step="2">2</div>
+                            <div class="step" data-step="3">3</div>
+                        </div>
+
+                        <!-- Symptom Form Card -->
+                        <div class="symptom-form-card">
+                            
+                            <!-- Step 1: Patient details -->
+                            <div class="form-step-content active" data-step="1">
+                                <h3 class="form-title"><i class="fa-solid fa-user-injured"></i> Patient Demographics</h3>
+                                <div class="grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="symptom-age">Age (Years)</label>
+                                        <input type="number" id="symptom-age" class="form-input" placeholder="e.g. 28" min="1" max="120" value="30">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="symptom-gender">Biological Gender</label>
+                                        <select id="symptom-gender" class="form-input">
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="symptom-duration">Symptom Duration</label>
+                                        <input type="text" id="symptom-duration" class="form-input" placeholder="e.g., 2 days, 1 week" value="1 day">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="symptom-pain">Pain Intensity (1 - 10)</label>
+                                        <input type="range" id="symptom-pain" class="form-input" min="1" max="10" value="3">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="symptom-history">Known Medical History / Chronic Conditions</label>
+                                    <input type="text" id="symptom-history" class="form-input" placeholder="e.g. Hypertension, Diabetes, Asthma (or 'None')">
+                                </div>
+                                <div class="grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="symptom-meds">Current Daily Medications</label>
+                                        <input type="text" id="symptom-meds" class="form-input" placeholder="e.g. Lisinopril, Metformin">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="symptom-allergies">Drug / Food Allergies</label>
+                                        <input type="text" id="symptom-allergies" class="form-input" placeholder="e.g. Penicillin, Peanuts">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Choose and Describe Symptoms -->
+                            <div class="form-step-content" data-step="2">
+                                <h3 class="form-title"><i class="fa-solid fa-notes-medical"></i> Select & Describe Symptoms</h3>
+                                
+                                <div class="form-group" style="margin-bottom: 24px;">
+                                    <label class="form-label">Quick Symptoms Checkbox Select</label>
+                                    <div class="symptom-grid-selection">
+                                        <div class="symptom-checkbox-card" data-val="fever">
+                                            <input type="checkbox" value="fever" id="cb-fever">
+                                            <label for="cb-fever">🌡️ Fever</label>
+                                        </div>
+                                        <div class="symptom-checkbox-card" data-val="headache">
+                                            <input type="checkbox" value="headache" id="cb-headache">
+                                            <label for="cb-headache">🧠 Headache</label>
+                                        </div>
+                                        <div class="symptom-checkbox-card" data-val="cough">
+                                            <input type="checkbox" value="cough" id="cb-cough">
+                                            <label for="cb-cough">💨 Cough</label>
+                                        </div>
+                                        <div class="symptom-checkbox-card" data-val="nausea">
+                                            <input type="checkbox" value="nausea" id="cb-nausea">
+                                            <label for="cb-nausea">🤢 Nausea</label>
+                                        </div>
+                                        <div class="symptom-checkbox-card" data-val="fatigue">
+                                            <input type="checkbox" value="fatigue" id="cb-fatigue">
+                                            <label for="cb-fatigue">🥱 Fatigue</label>
+                                        </div>
+                                        <div class="symptom-checkbox-card" data-val="sore throat">
+                                            <input type="checkbox" value="sore throat" id="cb-throat">
+                                            <label for="cb-throat">🗣️ Sore Throat</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="symptom-free-text">Describe Symptoms in Your Own Words</label>
+                                    <textarea id="symptom-free-text" class="form-input" placeholder="Type here. Include any details like severity changes, timing, triggers, etc..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Analysis Results -->
+                            <div class="form-step-content" data-step="3">
+                                <h3 class="form-title"><i class="fa-solid fa-square-poll-vertical"></i> AI Diagnosis Analysis</h3>
+                                <div id="symptom-error" class="interaction-banner interaction-banner-danger" style="display: none; padding: 12px; font-size: 0.88rem;">
+                                    Please enter details or choose at least one symptom to analyze.
+                                </div>
+                                <div id="symptom-results-wrapper">
+                                    <!-- Results loaded dynamically -->
+                                    <p class="activity-meta">Results will appear here after analysis.</p>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Nav buttons -->
+                            <div class="step-navigation">
+                                <button class="btn btn-outline" id="symptom-prev-btn" style="visibility: hidden;"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                                <button class="btn btn-primary" id="symptom-next-btn">Next <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 4: MEDICINE SAFETY CHECKER -->
+                <section id="view-medicine" class="page-view">
+                    <div class="card" style="max-width: 800px; margin: 0 auto;">
+                        <h3 class="form-title"><i class="fa-solid fa-shield-halved" style="color: var(--warning);"></i> Drug Interaction Safety Checker</h3>
+                        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 24px;">Enter two medicines to check their interaction compatibility and obtain safety indicators instantly.</p>
+                        
+                        <div class="checker-inputs">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" for="med-a">Medicine A</label>
+                                <input type="text" id="med-a" class="form-input" placeholder="e.g. Ibuprofen" value="Ibuprofen">
+                            </div>
+                            <span style="font-weight: 700; color: var(--text-muted); margin-top: 24px;">+</span>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" for="med-b">Medicine B</label>
+                                <input type="text" id="med-b" class="form-input" placeholder="e.g. Aspirin" value="Aspirin">
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; margin-bottom: 32px;">
+                            <button class="btn btn-primary" id="med-check-btn" style="padding: 12px 36px;"><i class="fa-solid fa-rotate"></i> Run Interaction Screen</button>
+                        </div>
+
+                        <!-- Interaction Result View -->
+                        <div id="medicine-results" style="display: none;">
+                            <div id="med-banner" class="interaction-banner">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <div>
+                                    <h4 id="med-status-title">Caution Alert</h4>
+                                    <p id="med-reason-summary">Checking details...</p>
+                                </div>
+                            </div>
+
+                            <div class="grid-2">
+                                <div class="card" style="padding: 18px; box-shadow: var(--shadow-sm);">
+                                    <h4 style="font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; color: var(--danger);"><i class="fa-solid fa-triangle-exclamation"></i> Interaction Warnings</h4>
+                                    <ul class="causes-list" id="med-warnings-list">
+                                        <!-- warnings -->
+                                    </ul>
+                                </div>
+                                <div class="card" style="padding: 18px; box-shadow: var(--shadow-sm);">
+                                    <h4 style="font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; color: var(--success);"><i class="fa-solid fa-prescription-bottle-medical"></i> Safe Alternatives</h4>
+                                    <ul class="causes-list" id="med-alternatives-list">
+                                        <!-- alternatives -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 5: LAB REPORT ANALYZER -->
+                <section id="view-reports" class="page-view">
+                    <div class="card" style="max-width: 900px; margin: 0 auto; margin-bottom: 24px;">
+                        <h3 class="form-title"><i class="fa-solid fa-file-arrow-up" style="color: var(--primary);"></i> Upload Laboratory Report</h3>
+                        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Upload a text log, prescription snippet, or drop unstructured lab values below. AI will map the results into clinical metrics.</p>
+                        
+                        <!-- Drag Drop Area -->
+                        <div class="uploader-area" id="report-drag-zone">
+                            <i class="fa-solid fa-cloud-arrow-up uploader-icon"></i>
+                            <p>Drag and drop your report files here, or click to browse</p>
+                            <span>Supports text files (.txt) or drop text inside our box</span>
+                            <input type="file" id="report-file-input" style="display: none;" accept=".txt,.json,.csv">
+                        </div>
+
+                        <!-- Manual text input fallback -->
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label class="form-label" for="report-manual-text">Or paste report text manually:</label>
+                            <textarea id="report-manual-text" class="form-input" placeholder="e.g. Hemoglobin 11.5 Low, Glucose 120 High, WBC 7.2 Normal..." style="min-height: 80px;"></textarea>
+                        </div>
+
+                        <div style="text-align: right; margin-top: 16px;">
+                            <button class="btn btn-primary" id="analyze-report-btn"><i class="fa-solid fa-vials"></i> Analyze Laboratory Parameters</button>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Output -->
+                    <div id="analyzer-output-wrapper" style="display: none;">
+                        <div class="analyzer-results-wrapper">
+                            <!-- Left: Structured Table -->
+                            <div class="table-container">
+                                <div style="padding: 20px; border-bottom: 1px solid rgba(45, 128, 255, 0.08); display: flex; justify-content: space-between; align-items: center;">
+                                    <h3 style="font-size: 1rem; font-weight: 600; color: var(--text-color);">Mapped Laboratory Metrics</h3>
+                                    <button class="btn btn-light" id="export-report-btn" style="padding: 6px 12px; font-size: 0.8rem;"><i class="fa-solid fa-download"></i> Export Data</button>
+                                </div>
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Test Parameter</th>
+                                            <th>Measured Value</th>
+                                            <th>Normal Reference Range</th>
+                                            <th>Indicator Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="analyzer-table-body">
+                                        <!-- rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Right: Side AI Explainer -->
+                            <div class="side-panel">
+                                <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-robot" style="color: var(--primary);"></i> AI Clinician Interpretation</h3>
+                                <p id="analyzer-explanation-text" style="font-size: 0.88rem; line-height: 1.5; color: var(--text-color);">
+                                    Understanding details...
+                                </p>
+                                <div style="margin-top: 24px; padding: 12px; background-color: var(--primary-light); border-radius: var(--radius-md); border: 1px dashed rgba(45, 128, 255, 0.25);">
+                                    <p style="font-size: 0.76rem; color: var(--primary); font-weight: 500; display: flex; gap: 6px;"><i class="fa-solid fa-circle-exclamation" style="margin-top: 1px;"></i> Important: Verify indicators with a physician before scheduling medication adjustments.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 6: MEDICAL RECORDS -->
+                <section id="view-records" class="page-view">
+                    <div class="records-layout-split">
+                        
+                        <!-- Left Panel: Record Table Catalog -->
+                        <div class="table-container" style="align-self: flex-start;">
+                            <div style="padding: 20px; border-bottom: 1px solid rgba(45, 128, 255, 0.08); display: flex; justify-content: space-between; align-items: center;">
+                                <h3 style="font-size: 1rem; font-weight: 600; color: var(--text-color);">Secure Medical Record Catalog</h3>
+                                <button class="btn btn-primary" id="upload-record-shortcut" style="padding: 8px 16px;"><i class="fa-solid fa-upload"></i> Upload Record</button>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Type</th>
+                                        <th>Analysis Date</th>
+                                        <th style="text-align: right;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="records-table-body">
+                                    <!-- Dynamic rows -->
+                                    <tr>
+                                        <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 32px;">No uploaded records found.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Right Panel: Preview Slideout Card -->
+                        <div class="record-preview-panel" id="record-preview-panel">
+                            <div class="record-preview-header">
+                                <h4 style="font-weight: 600; font-size: 0.95rem;" id="preview-filename">Select a Record</h4>
+                                <button class="btn btn-outline" style="padding: 4px; border: none;" id="close-preview"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div id="preview-no-selection" style="text-align: center; color: var(--text-muted); padding: 24px 0; font-size: 0.88rem;">
+                                Select a row in the catalog table to preview parameters and diagnostic interpretations.
+                            </div>
+                            <div id="preview-content-box" style="display: none;">
+                                <div style="margin-bottom: 12px; font-size: 0.8rem; color: var(--text-muted);">
+                                    <span id="preview-filetype" style="margin-right: 12px; font-weight: 600; text-transform: uppercase;">TXT</span>
+                                    <span id="preview-date">2026-06-26</span>
+                                </div>
+                                <h5 style="font-weight: 600; margin-bottom: 8px; font-size: 0.88rem;">Diagnostic Insights</h5>
+                                <div class="record-preview-body" id="preview-summary-text">
+                                    No details provided.
+                                </div>
+                                <div style="margin-top: 16px; display: flex; gap: 8px;">
+                                    <button class="btn btn-light" id="preview-view-btn" style="flex: 1; padding: 8px;"><i class="fa-solid fa-eye"></i> Full View</button>
+                                    <button class="btn btn-danger" id="preview-delete-btn" style="padding: 8px;"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- VIEW 7: DOCTOR CONSULTATIONS -->
+                <section id="view-consultations" class="page-view">
+                    <div style="max-width: 900px; margin: 0 auto;">
+                        <h3 class="form-title" style="margin-bottom: 24px;"><i class="fa-solid fa-user-doctor" style="color: var(--primary);"></i> Scheduled Consultations & Doctor Booking</h3>
+                        
+                        <!-- Tabs -->
+                        <div class="grid-3" style="margin-bottom: 32px;">
+                            <div class="card interactive" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px;">
+                                <div class="user-avatar" style="width: 60px; height: 60px; font-size: 1.5rem; background-color: var(--primary-light); color: var(--primary); margin-bottom: 12px;"><i class="fa-solid fa-stethoscope"></i></div>
+                                <h4 style="font-weight: 600; font-size: 0.95rem; margin-bottom: 4px;">Dr. Aris Vance</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">General Physician (10+ yrs Exp)</p>
+                                <span class="severity-pill severity-low">Available Tomorrow</span>
+                                <button class="btn btn-primary" style="margin-top: 16px; width: 100%; font-size: 0.8rem; padding: 8px;" onclick="alert('Appointment request submitted for Dr. Aris Vance.')">Consult Now</button>
+                            </div>
+                            <div class="card interactive" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px;">
+                                <div class="user-avatar" style="width: 60px; height: 60px; font-size: 1.5rem; background-color: var(--warning-light); color: var(--warning); margin-bottom: 12px;"><i class="fa-solid fa-heart-pulse"></i></div>
+                                <h4 style="font-weight: 600; font-size: 0.95rem; margin-bottom: 4px;">Dr. Sarah Patel</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">Cardiologist (12+ yrs Exp)</p>
+                                <span class="severity-pill severity-medium">Next available: Mon</span>
+                                <button class="btn btn-primary" style="margin-top: 16px; width: 100%; font-size: 0.8rem; padding: 8px;" onclick="alert('Appointment request submitted for Dr. Sarah Patel.')">Consult Now</button>
+                            </div>
+                            <div class="card interactive" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px;">
+                                <div class="user-avatar" style="width: 60px; height: 60px; font-size: 1.5rem; background-color: var(--success-light); color: var(--success); margin-bottom: 12px;"><i class="fa-solid fa-child"></i></div>
+                                <h4 style="font-weight: 600; font-size: 0.95rem; margin-bottom: 4px;">Dr. Neil Kincaid</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">Pediatrician (8+ yrs Exp)</p>
+                                <span class="severity-pill severity-low">Available Today</span>
+                                <button class="btn btn-primary" style="margin-top: 16px; width: 100%; font-size: 0.8rem; padding: 8px;" onclick="alert('Appointment request submitted for Dr. Neil Kincaid.')">Consult Now</button>
+                            </div>
+                        </div>
+
+                        <!-- Scheduled Table -->
+                        <div class="table-container">
+                            <div style="padding: 20px; border-bottom: 1px solid rgba(45, 128, 255, 0.08);">
+                                <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-color);">Your Scheduled Online Appointments</h3>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Doctor</th>
+                                        <th>Specialty</th>
+                                        <th>Appointment Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Dr. Aris Vance</td>
+                                        <td>General Physician</td>
+                                        <td>June 28, 2026 - 10:30 AM</td>
+                                        <td><span class="status-badge status-normal">Confirmed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 8: SETTINGS VIEW -->
+                <section id="view-settings" class="page-view">
+                    <div class="card" style="max-width: 700px; margin: 0 auto;">
+                        <h3 class="form-title"><i class="fa-solid fa-gear" style="color: var(--primary);"></i> Settings & Preferences</h3>
+                        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 24px;">Configure workspace preferences, clinical parameters, and profile details.</p>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="settings-fullname">Full Name</label>
+                            <input type="text" id="settings-fullname" class="form-input" value="John Doe">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="settings-email">Email Address</label>
+                            <input type="email" id="settings-email" class="form-input" value="john.doe@health.ai" disabled>
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">Email changes must be validated by the security administrator.</span>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="settings-lang">AI Assistant Report Language</label>
+                                <select id="settings-lang" class="form-input">
+                                    <option value="English">English</option>
+                                    <option value="Hindi">Hindi</option>
+                                    <option value="Tamil">Tamil</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="settings-theme">Workspace Color Theme</label>
+                                <select id="settings-theme" class="form-input" disabled>
+                                    <option value="Light">Light Mode (Trustworthy Blue/White)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="settings-notifications" checked style="width: 16px; height: 16px; accent-color: var(--primary);">
+                                <span>Enable desktop alerts for diagnostic report parsing completion.</span>
+                            </label>
+                        </div>
+
+                        <div style="text-align: right; margin-top: 32px; border-top: 1px solid rgba(45, 128, 255, 0.08); padding-top: 24px;">
+                            <button class="btn btn-primary" id="save-settings-btn"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/dashboard-app.js"></script>
+</body>
+</html>
